@@ -112,6 +112,19 @@
     overflow-x: auto;
   }
   .tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    outline: none;
     padding: 14px 20px;
     font-size: 13px;
     font-weight: 400;
@@ -574,48 +587,29 @@
 
   /* RESPONSIVE */
   @media (max-width: 600px) {
-    .header { padding: 16px 16px 14px; }
-    .header-title { font-size: 22px; }
-    .header-frase { font-size: 11px; margin-top: 3px; }
+    .header { padding: 20px 16px 16px; }
+    .header-title { font-size: 26px; }
+    .header-frase { font-size: 11px; }
     .header-actions { gap: 8px; }
-    .valor-hora-badge { padding: 7px 12px; }
+    .valor-hora-badge { padding: 8px 12px; }
     .valor-hora-input-wrap input { font-size: 18px; width: 70px; }
     .btn-descargar { font-size: 11px; padding: 6px 11px; }
-
-    /* Tabs fijas abajo en móvil */
-    .tabs {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      top: auto;
-      padding: 0;
-      border-bottom: none;
-      border-top: 1px solid var(--border-soft);
-      z-index: 50;
-      background: var(--warm-white);
-      justify-content: space-around;
-      box-shadow: 0 -2px 12px rgba(28,25,23,0.07);
-    }
+    .tabs { padding: 0 8px; -webkit-overflow-scrolling: touch; }
     .tab {
-      flex: 1;
-      padding: 10px 4px 12px;
-      font-size: 10px;
-      text-align: center;
-      border-bottom: none;
-      border-top: 2px solid transparent;
-      letter-spacing: 0;
-      min-width: 0;
-      white-space: normal;
-      line-height: 1.3;
-    }
-    .tab.active {
-      border-top-color: var(--gold);
-      border-bottom: none;
-    }
-
-    /* Main con padding-bottom para que no tape la nav */
-    .main { padding: 16px 14px 80px; }
-
-    /* Cards de una columna */
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    outline: none; padding: 12px 14px; font-size: 12px; min-height: 44px; display: flex; align-items: center; }
+    .main { padding: 16px 14px; }
     .cards-row { grid-template-columns: 1fr 1fr; gap: 10px; }
     .chart-grid { grid-template-columns: 1fr; gap: 14px; }
     .form-grid { grid-template-columns: 1fr; }
@@ -623,23 +617,27 @@
     .metas-grid { grid-template-columns: 1fr; }
     .auditoria-stats { grid-template-columns: 1fr 1fr; }
     .table-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .filter-row { gap: 5px; }
-    .filter-btn { padding: 4px 8px; font-size: 11px; }
-
-    /* Tabla horizontal scroll */
-    .table-wrap { overflow-x: auto; }
-    table { min-width: 500px; }
-
-    /* Toast arriba en móvil para no tapar la nav */
-    .toast { bottom: auto; top: 16px; right: 16px; left: 16px; text-align: center; }
-
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { min-width: 520px; }
     .stat-value { font-size: 22px; }
-    .valor-hora-badge { padding: 6px 10px; }
+    .toast { right: 12px; left: 12px; bottom: 16px; text-align: center; }
   }
-
   @media (max-width: 360px) {
-    .tab { font-size: 9px; padding: 8px 2px 10px; }
     .cards-row { grid-template-columns: 1fr; }
+    .tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    outline: none; font-size: 11px; padding: 12px 10px; }
   }
 
   /* SCROLLBAR */
@@ -707,7 +705,7 @@
         <div class="valor-hora-label">Tu valor hora</div>
         <div class="valor-hora-input-wrap">
           <span style="color:var(--gold-light);font-size:18px;">$</span>
-          <input type="number" id="valorHoraInput" value="25" min="1" onchange="guardarValorHora(this.value)" placeholder="25">
+          <input type="number" id="valorHoraInput" value="25" min="1" step="1000" oninput="guardarValorHora(this.value)" onchange="guardarValorHora(this.value)" placeholder="25">
           <span>/ hora</span>
         </div>
       </div>
@@ -723,11 +721,11 @@
 
 <!-- TABS -->
 <div class="tabs">
-  <div class="tab active" data-tab="resumen" onclick="showTab('resumen')">Resumen</div>
-  <div class="tab" data-tab="registrar" onclick="showTab('registrar')">Registrar</div>
-  <div class="tab" data-tab="flujo" onclick="showTab('flujo')">Diario de Flujo</div>
-  <div class="tab" data-tab="metas" onclick="showTab('metas')">Metas</div>
-  <div class="tab" data-tab="auditoria" onclick="showTab('auditoria')">Auditoría de Niebla</div>
+  <button class="tab active" data-tab="resumen" onclick="showTab('resumen')">Resumen</button>
+  <button class="tab" data-tab="registrar" onclick="showTab('registrar')">Registrar</button>
+  <button class="tab" data-tab="flujo" onclick="showTab('flujo')">Diario de Flujo</button>
+  <button class="tab" data-tab="metas" onclick="showTab('metas')">Metas</button>
+  <button class="tab" data-tab="auditoria" onclick="showTab('auditoria')">Auditoría de Niebla</button>
 </div>
 
 <!-- MAIN -->
@@ -920,9 +918,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function guardarValorHora(v) {
-  valorHora = parseFloat(v) || 25;
+  const nuevo = parseFloat(v);
+  if (!v || isNaN(nuevo) || nuevo <= 0) return;
+  valorHora = nuevo;
   S.set('de_valorHora', valorHora);
-  document.getElementById('vh-display').textContent = valorHora;
+  document.getElementById('vh-display').textContent = nuevo.toLocaleString('es');
   renderAll();
 }
 
